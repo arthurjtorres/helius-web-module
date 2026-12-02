@@ -11,7 +11,7 @@ export class SectorService {
   private http = inject(HttpClient);
 
 
-  private API: string = environment.baseUrl + ':' + environment.registry_port + '/sector';
+  private API: string = environment.registry_url + '/sector';
 
   getAll(): Observable<{ data: SectorInterface[] }> {
     return this.http.get<{ data: SectorInterface[] }>(this.API);

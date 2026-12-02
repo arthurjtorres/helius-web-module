@@ -12,8 +12,8 @@ import { PenaltyCompositeView } from '../interfaces/penalty.interface';
 export class PenaltyService {
   private http = inject(HttpClient);
 
-  private API: string = environment.baseUrl + ':' + environment.juristic_port + '/penalty';
-  private BASE: string = environment.baseUrl + ':' + environment.juristic_port;
+  private API: string = environment.juristic_url + '/penalty';
+  private BASE: string = environment.juristic_url;
 
    /** Visão composta das penalidades; só ativas, exceto com `includeInactive` (T17). */
    getCompositePenalties(includeInactive = false): Observable<StandardResponse<PenaltyCompositeView[]>> {

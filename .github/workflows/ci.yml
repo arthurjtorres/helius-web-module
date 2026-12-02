@@ -20,7 +20,7 @@ jobs:
         run: |
           mkdir -p src/environments
           for f in environment environment.development; do
-            printf "export const environment = { production: false, baseUrl: 'http://localhost', registry_port: '1000', control_port: '1010', juristic_port: '1030', operations_port: '1020' };\n" > "src/environments/$f.ts"
+            printf "export const environment = { production: false, baseUrl: 'http://localhost', registry_url: 'http://localhost:1000', control_url: 'http://localhost:1010', juristic_url: 'http://localhost:1030', operations_url: 'http://localhost:1020' };\n" > "src/environments/$f.ts"
           done
       - run: yarn build
       # o runner já traz o Chrome; --watch=false encerra após uma execução

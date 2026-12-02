@@ -8,7 +8,7 @@ import { NotificationService } from '../services/notification.service';
 import { environment } from '../../../environments/environment';
 
 describe('AuthInterceptor', () => {
-  const apiUrl = `${environment.baseUrl}:${environment.operations_port}/vehicle`;
+  const apiUrl = `${environment.operations_url}/vehicle`;
   let http: HttpClient;
   let httpMock: HttpTestingController;
   let authService: jasmine.SpyObj<AuthService>;
@@ -52,7 +52,7 @@ describe('AuthInterceptor', () => {
   });
 
   it('não envia o Bearer no login nem em chamada externa', () => {
-    const loginUrl = `${environment.baseUrl}:${environment.control_port}/authenticate`;
+    const loginUrl = `${environment.control_url}/authenticate`;
     http.post(loginUrl, {}).subscribe();
     http.get('https://externo.example.com/x').subscribe();
     expect(httpMock.expectOne(loginUrl).request.headers.has('Authorization')).toBeFalse();

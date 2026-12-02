@@ -1,9 +1,11 @@
-// Mesmo host da página: a imagem serve em qualquer máquina sem recompilar (T23)
+// Mesma origem da página, via proxy do nginx (/api/<módulo>): a imagem serve em qualquer máquina sem recompilar (T23, T24)
+const baseUrl = `${location.origin}/api`;
+
 export const environment = {
   production: true,
-  baseUrl: `${location.protocol}//${location.hostname}`,
-  registry_port: '1000',
-  control_port: '1010',
-  juristic_port: '1030',
-  operations_port: '1020',
+  baseUrl,
+  registry_url: `${baseUrl}/registry`,
+  control_url: `${baseUrl}/control`,
+  juristic_url: `${baseUrl}/juristic`,
+  operations_url: `${baseUrl}/operations`,
 }

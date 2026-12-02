@@ -27,7 +27,7 @@ export class AuthService {
   private router = inject(Router);
 
 
-  private readonly AUTH_URL = environment.baseUrl + ':' + environment.control_port;
+  private readonly AUTH_URL = environment.control_url;
 
   private loggedIn = new BehaviorSubject<boolean>(this.hasToken());
   private userData = new BehaviorSubject<TokenPayload | null>(this.getUserDataFromToken());

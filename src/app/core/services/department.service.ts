@@ -11,7 +11,7 @@ export class DepartmentService {
   private http = inject(HttpClient);
 
 
-  private API: string = environment.baseUrl + ':' + environment.registry_port + '/department';
+  private API: string = environment.registry_url + '/department';
 
   getAll(): Observable<{ data: DepartmentInterface[] }> {
     return this.http.get<{ data: DepartmentInterface[] }>(this.API);

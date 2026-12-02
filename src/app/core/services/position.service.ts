@@ -12,7 +12,7 @@ export class PositionService {
   private http = inject(HttpClient);
 
 
-  private API: string = environment.baseUrl + ':' + environment.registry_port + '/position';
+  private API: string = environment.registry_url + '/position';
 
   /** Lista os cargos (envelope `{ data }`); só ativos, exceto com `includeInactive` (T17). Responde 404 quando não há nenhum. */
   getAll(includeInactive = false): Observable<{ data: PositionInterface[] }> {
