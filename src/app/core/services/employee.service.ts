@@ -11,7 +11,7 @@ import { ImportReport } from '../../shared/import-report/import-report.model';
 export class EmployeeService {
   private http = inject(HttpClient);
 
-  private API: string = environment.baseUrl + ':' + environment.registry_port + '/employee'
+  private API: string = environment.registry_url + '/employee'
 
   create(employee: EmployeeDTO): Observable<EmployeeDTO> {
     return this.http.post<EmployeeDTO>(this.API, employee);

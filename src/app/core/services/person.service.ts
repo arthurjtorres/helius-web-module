@@ -10,7 +10,7 @@ import { PersonInterface } from '../interfaces/person.interface';
 export class PersonService {
   private http = inject(HttpClient);
 
-  private API: string = environment.baseUrl + ':' + environment.registry_port + '/person';
+  private API: string = environment.registry_url + '/person';
 
   create(person: PersonInterface): Observable<{ data: PersonInterface }> {
     return this.http.post<{ data: PersonInterface }>(this.API, person);

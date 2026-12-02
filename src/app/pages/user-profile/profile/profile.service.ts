@@ -8,8 +8,8 @@ import { HttpClient } from '@angular/common/http';
 export class ProfileService {
   private http = inject(HttpClient);
 
-  private controlApi = `${environment.baseUrl}:${environment.control_port}`;
-  private juristicApi = `${environment.baseUrl}:${environment.juristic_port}`;
+  private controlApi = `${environment.control_url}`;
+  private juristicApi = `${environment.juristic_url}`;
 
   getBasicInfo() {
     return this.http.get(`${this.controlApi}`)

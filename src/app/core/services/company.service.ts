@@ -11,7 +11,7 @@ export class CompanyService {
   private http = inject(HttpClient);
 
 
-  private API: string = environment.baseUrl + ':' + environment.registry_port + '/company';
+  private API: string = environment.registry_url + '/company';
 
    /** Lista as empresas ativas (envelope `{ data }` da API). */
    getAll(): Observable<{ data: CompanyInterface[] }> {

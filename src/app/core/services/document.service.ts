@@ -13,7 +13,7 @@ type DocumentWithPerson = DocumentInterface & { Person?: { personId: string; ful
 export class DocumentService {
   private http = inject(HttpClient);
 
-  private API: string = environment.baseUrl + ':' + environment.registry_port + '/document';
+  private API: string = environment.registry_url + '/document';
 
   findDocuments(filters: Partial<DocumentInterface>): Observable<{ data: DocumentWithPerson[] }> {
     let params = new HttpParams();

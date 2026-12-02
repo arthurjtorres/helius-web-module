@@ -10,7 +10,7 @@ import { Observable } from "rxjs";
 export class FineCodeService {
   private http = inject(HttpClient);
 
-  private API: string = environment.baseUrl +':'+ environment.juristic_port + '/fine-code';
+  private API: string = environment.juristic_url + '/fine-code';
 
   create(fineCode: FineCodeInterface) : Observable<FineCodeInterface> {
     return this.http.post<FineCodeInterface>(this.API, fineCode);

@@ -23,7 +23,7 @@ export interface UserCompanyLink {
 export class UserCompanyService {
   private http = inject(HttpClient);
 
-  private API = environment.baseUrl + ':' + environment.control_port;
+  private API = environment.control_url;
 
   /** Usuários colaboradores ativos (exige `USUARIOS:READ`). Responde 404 quando não há nenhum. */
   getCollaborators(): Observable<{ data: UserSummary[] }> {

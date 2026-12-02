@@ -11,7 +11,7 @@ import { ImportReport } from '../../shared/import-report/import-report.model';
 export class VehicleService {
   private http = inject(HttpClient);
 
-  private vehiclesAPI: string = environment.baseUrl + ':' + environment.operations_port + '/vehicle'
+  private vehiclesAPI: string = environment.operations_url + '/vehicle'
 
   createVehicle(vehicle: VehicleInterface): Observable<unknown> {
     return this.http.post(this.vehiclesAPI, vehicle);
