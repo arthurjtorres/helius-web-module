@@ -11,4 +11,5 @@ RUN cp src/environments/environment.production.ts src/environments/environment.t
 
 FROM nginx:stable-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY helius-locations.inc /etc/nginx/helius-locations.inc
 COPY --from=builder /modulo-web/dist/helius-web-portal/browser /usr/share/nginx/html
