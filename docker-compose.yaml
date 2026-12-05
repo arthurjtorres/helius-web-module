@@ -3,8 +3,11 @@ services:
     build: .
     image: helius/web:${VERSION:-latest}
     ports:
+      - "${PORT_WEB_HTTPS:-1200}:443"
       - "${PORT_WEB_APP}:80"
-    # Roda só a imagem: sem bind mount
+    # Exceção ao ADR-022 (T24): só o certificado e a chave da VM, somente leitura, fora do git
+    volumes:
+      - ${CERT_DIR:?defina CERT_DIR no .env}:/etc/nginx/certs:ro
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/health || exit 1"]
       interval: 30s
