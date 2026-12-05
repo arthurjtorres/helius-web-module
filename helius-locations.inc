@@ -1,4 +1,4 @@
-# Conteúdo comum dos server da 80 e da 443 (incluído em nginx.conf)
+# Conteúdo do server da 443 (incluído em nginx.conf)
 root /usr/share/nginx/html;
 
 # No nível server, para valer em todas as respostas: um add_header dentro de um location anularia estes
